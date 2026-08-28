@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ارائه تعاملی فارسی درباره Product Recommendation Systems برای برنامه‌نویسان Full Stack">
+  <link rel="icon" href="data:,">
+  <title>Product Recommendation Systems — TechStore</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
+  <script>
+    tailwind = { config: { theme: { extend: { colors: { ink: '#0f172a', brand: '#2563eb', accent: '#f59e0b' } } } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#slide-01">رفتن به محتوای ارائه</a>
+
+  <main id="deck" class="deck" aria-label="ارائه سیستم پیشنهاد محصول">
+    <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+
+    <div class="deck-brand" aria-label="نام فروشگاه"><span class="brand-dot"></span>TechStore</div>
+    <button id="menuButton" class="icon-button menu-button" type="button" aria-label="باز کردن فهرست اسلایدها" aria-expanded="false">☰</button>
+
+    <div id="slideViewport" class="slide-viewport">
+      <section id="slide-01" class="slide theme-dark-cover is-active" data-slide-id="slide-01" data-title="محصول درست، در زمان درست" aria-labelledby="title-01">
+        <div class="slide-inner hero-layout">
+          <div class="eyebrow" data-step="1">Product Recommendation Systems</div>
+          <h1 id="title-01" class="hero-title" data-step="1">محصول درست، در زمان درست</h1>
+          <p class="hero-subtitle" data-step="2">از یک Rule ساده تا Ranking در فروشگاه‌های بزرگ</p>
+          <div class="product-constellation" data-step="3" aria-label="لپ‌تاپ، موس و کیبورد مرتبط">
+            <div class="product-glyph small"><span>🖱️</span><b>Mouse</b></div>
+            <span class="dotted-link"></span>
+            <div class="product-glyph featured"><span>💻</span><b>Gaming Laptop</b></div>
+            <span class="dotted-link"></span>
+            <div class="product-glyph small"><span>⌨️</span><b>Keyboard</b></div>
+          </div>
+          <p class="hero-footer">برای برنامه‌نویسان Full Stack</p>
+        </div>
+      </section>
+
+      <section id="slide-02" class="slide theme-light" data-slide-id="slide-02" data-title="این سه پیشنهاد از کجا آمدند؟" aria-labelledby="title-02">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">سؤال اصلی</span><h2 id="title-02">این سه پیشنهاد از کجا آمدند؟</h2></header>
+          <div class="store-grid">
+            <article class="main-product panel" data-step="1"><div class="product-art laptop">💻</div><h3>Gaming Laptop</h3><button class="fake-buy" type="button" tabindex="-1">خرید</button></article>
+            <div class="recommendation-rail panel" data-step="2">
+              <span class="question-bubble" aria-hidden="true">؟</span>
+              <h3>پیشنهاد برای شما</h3>
+              <div class="mini-products"><div><span>🖱️</span>Gaming Mouse</div><div><span>⌨️</span>Mechanical Keyboard</div><div><span>🎧</span>Gaming Headset</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="slide-03" class="slide theme-soft" data-slide-id="slide-03" data-title="حدس شما چیست؟" data-full-only aria-labelledby="title-03">
+        <div class="slide-inner center-layout">
+          <header class="slide-header centered"><span class="section-kicker">نظرسنجی کلاسی</span><h2 id="title-03">حدس شما چیست؟</h2></header>
+          <div id="pollOptions" class="poll-grid" role="group" aria-label="گزینه‌های نظرسنجی">
+            <button class="poll-card" type="button" data-poll="0"><span>محبوبیت</span><b>این محصولات محبوب‌اند</b><i></i></button>
+            <button class="poll-card" type="button" data-poll="1"><span>ارتباط</span><b>به Gaming Laptop مرتبط‌اند</b><i></i></button>
+            <button class="poll-card" type="button" data-poll="2"><span>شخصی‌سازی</span><b>سایت رفتار Ali را می‌شناسد</b><i></i></button>
+            <button class="poll-card wide" type="button" data-poll="3"><span>ترکیبی</span><b>ممکن است هر سه درست باشند</b><i></i></button>
+          </div>
+          <p class="muted-note">کلیدهای ۱ تا ۴ را امتحان کنید؛ پاسخ نهایی را در پایان می‌بینیم.</p>
+        </div>
+      </section>
+
+      <section id="slide-04" class="slide theme-light" data-slide-id="slide-04" data-title="Recommendation انتخاب می‌کند؛ Ranking ترتیب می‌دهد" aria-labelledby="title-04">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">دو مفهوم پایه</span><h2 id="title-04">Recommendation انتخاب می‌کند؛ Ranking ترتیب می‌دهد</h2></header>
+          <div class="ranking-layout">
+            <div class="candidate-zone" data-step="1"><h3>Candidates</h3><div class="candidate-row"><span>🖱️</span><span>🎧</span><span>⌨️</span><span>🎒</span><span>❄️</span></div></div>
+            <div class="flow-arrow" data-step="2">←</div>
+            <div class="ranking-zone panel" data-step="2"><h3>Ranked Results</h3><ol id="rankingList" class="ranking-list"></ol></div>
+          </div>
+          <div class="segmented-control" data-step="3" aria-label="نوع کاربر"><button type="button" data-ranking-mode="guest" class="is-selected">Guest</button><button type="button" data-ranking-mode="ali">Ali</button></div>
+          <p class="callout" data-step="4">همان محصولات؛ ترتیب متفاوت</p>
+        </div>
+      </section>
+
+      <section id="slide-05" class="slide theme-dark-cover" data-slide-id="slide-05" data-title="همهٔ پیشنهادها Machine Learning نیستند" aria-labelledby="title-05">
+        <div class="slide-inner center-layout myth-layout">
+          <span class="eyebrow">یک تصور اشتباه</span>
+          <h2 id="title-05">Recommendation <span class="equation-mark">≠ همیشه</span> <span class="no-wrap" dir="ltr">Machine Learning</span></h2>
+          <div class="method-chips" data-step="1"><span>Popularity</span><span>Rules</span><span>Category</span><span>Orders</span></div>
+          <p class="giant-callout" data-step="2">Simple can still be useful.</p>
+        </div>
+      </section>
+
+      <section id="slide-06" class="slide theme-light" data-slide-id="slide-06" data-title="Popularity: چیزی که همه می‌خرند" aria-labelledby="title-06">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">شروع بدون ML</span><h2 id="title-06">Popularity: چیزی که همه می‌خرند</h2></header>
+          <div class="mode-inline"><button type="button" class="tiny-toggle is-selected" data-pop-mode="all">All-time</button><button type="button" class="tiny-toggle" data-pop-mode="recent">Recent</button></div>
+          <div id="popularityPodium" class="podium" data-mode="all">
+            <div class="podium-item second" data-step="1"><span>⌨️</span><b>Keyboard</b><strong>98</strong></div>
+            <div class="podium-item first" data-step="2"><span>🖱️</span><b>Gaming Mouse</b><strong>124</strong></div>
+            <div class="podium-item third" data-step="3"><span>🎧</span><b>Headset</b><strong>76</strong></div>
+          </div>
+          <p class="callout">هر Purchase یک رأی است</p>
+          <p class="compact-only compact-merge-note">در حالت Recent، زمان رأی‌های قدیمی را کم‌رنگ می‌کند؛ این همان ایدهٔ Trending است.</p>
+        </div>
+      </section>
+
+      <section id="slide-07" class="slide theme-soft" data-slide-id="slide-07" data-title="Trending: چیزی که همین حالا داغ است" data-full-only aria-labelledby="title-07">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Popularity + Time</span><h2 id="title-07">Trending: چیزی که همین حالا داغ است</h2></header>
+          <div class="timeline-comparison">
+            <div><b>قدیمی ولی پرفروش</b><span class="time-line old"><i></i><i></i><i></i><i></i></span><em>Popularity ↑</em></div>
+            <div><b>جدید با رشد سریع</b><span class="time-line new"><i></i><i></i><i></i><i></i><i></i></span><em>Trending ↑</em></div>
+          </div>
+          <div class="today-axis"><span>گذشته</span><strong>Today</strong></div>
+          <p class="callout">زمان روی امتیاز اثر می‌گذارد</p>
+        </div>
+      </section>
+
+      <section id="slide-08" class="slide theme-light" data-slide-id="slide-08" data-title="Category و Rule: منطق قابل‌توضیح" aria-labelledby="title-08">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">قانون‌های ساده</span><h2 id="title-08">Category و Rule: منطق قابل‌توضیح</h2></header>
+          <div class="rule-canvas">
+            <div class="rule-node main">💻<b>Laptop</b></div><span class="rule-line line-a"></span><span class="rule-line line-b"></span><span class="rule-line line-c"></span>
+            <div class="rule-node mouse" data-step="1">🖱️<b>Mouse</b></div><div class="rule-node bag" data-step="1">🎒<b>Bag</b></div><div class="rule-node headset" data-step="1">🎧<b>Headset</b></div>
+          </div>
+          <div class="data-rule" dir="ltr" data-step="2"><del>if (laptop) ...</del><strong>relations: Laptop → Mouse, Bag, Headset</strong></div>
+          <p class="callout">Rule بهتر است Data باشد، نه کد پراکنده</p>
+          <div class="compact-only receipt-mini"><span>🧾 Laptop + Mouse</span><span>🧾 Laptop + Bag</span><b>Orders → FBT</b></div>
+        </div>
+      </section>
+
+      <section id="slide-09" class="slide theme-soft" data-slide-id="slide-09" data-title="سبدها رابطه را لو می‌دهند" data-full-only aria-labelledby="title-09">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Frequently Bought Together</span><h2 id="title-09">سبدها رابطه را لو می‌دهند</h2></header>
+          <div class="basket-layout"><div class="receipts"><span data-step="1">🧾 Laptop + Mouse</span><span data-step="2">🧾 Laptop + Bag</span><span data-step="3">🧾 Laptop + Mouse</span><span data-step="4">🧾 Laptop + Mouse</span></div><div class="pair-result panel" data-step="5"><span>💻 + 🖱️</span><strong>Laptop + Mouse</strong><b>۳ سبد مشترک</b></div></div>
+          <p class="muted-note">هم‌خریدی یک Association است؛ لزوماً رابطهٔ علت‌ومعلولی نیست.</p>
+        </div>
+      </section>
+
+      <section id="slide-10" class="slide theme-light" data-slide-id="slide-10" data-title="برای فروشگاه کوچک، از ساده‌ترین جواب شروع کن" data-full-only aria-labelledby="title-10">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">انتخاب متناسب</span><h2 id="title-10">برای فروشگاه کوچک، از ساده‌ترین جواب شروع کن</h2></header>
+          <div class="decision-stream"><div><span>No Data</span><i></i><b>Popularity</b></div><div><span>Metadata</span><i></i><b>Category / Content</b></div><div><span>Orders</span><i></i><b>Frequently Bought Together</b></div><div><span>Interactions</span><i></i><b>Personalization</b></div></div>
+        </div>
+      </section>
+
+      <section id="slide-11" class="slide theme-dark-ml" data-slide-id="slide-11" data-title="Ali برای سیستم یک مسیر رفتاری است" aria-labelledby="title-11">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">از کاربر تا Event</span><h2 id="title-11">Ali برای سیستم یک مسیر رفتاری است</h2></header>
+          <div class="event-timeline">
+            <div class="ali-avatar" aria-label="علی">علی</div><div class="event view" data-step="1"><span>◉</span><b>View</b><small>Laptop</small><em class="compact-only">1</em></div><div class="event click" data-step="2"><span>↖</span><b>Click</b><small>Mouse</small><em class="compact-only">2</em></div><div class="event cart" data-step="3"><span>＋</span><b>Cart</b><small>Keyboard</small><em class="compact-only">4</em></div><div class="event purchase" data-step="4"><span>✓</span><b>Purchase</b><small>Laptop</small><em class="compact-only">8</em></div>
+          </div>
+          <div class="endpoint-pill" dir="ltr">POST /api/events <span>user_id: 17</span></div>
+        </div>
+      </section>
+
+      <section id="slide-12" class="slide theme-soft" data-slide-id="slide-12" data-title="همهٔ رفتارها ارزش یکسان ندارند" data-full-only aria-labelledby="title-12">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Interaction Weight</span><h2 id="title-12">همهٔ رفتارها ارزش یکسان ندارند</h2></header>
+          <div id="weightMixer" class="weight-mixer">
+            <label><span>View</span><input type="range" min="0" max="10" value="1" data-weight="view"><output>1</output></label>
+            <label><span>Click</span><input type="range" min="0" max="10" value="2" data-weight="click"><output>2</output></label>
+            <label><span>Cart</span><input type="range" min="0" max="10" value="4" data-weight="cart"><output>4</output></label>
+            <label><span>Purchase</span><input type="range" min="0" max="10" value="8" data-weight="purchase"><output>8</output></label>
+          </div>
+          <div class="score-card"><span>Gaming Interest</span><strong id="interestScore">15</strong><button id="weightReset" type="button">Reset</button></div>
+          <p class="muted-note">وزن‌ها فقط مثال آموزشی‌اند، نه استاندارد صنعت.</p>
+        </div>
+      </section>
+
+      <section id="slide-13" class="slide theme-light" data-slide-id="slide-13" data-title="چهار منبع، سوخت پیشنهادها هستند" aria-labelledby="title-13">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">داده‌های ورودی</span><h2 id="title-13">چهار منبع، سوخت پیشنهادها هستند</h2></header>
+          <div class="data-map"><div class="data-streams"><span data-step="1">🏷️ Product Metadata</span><span data-step="2">👤 User ID</span><span data-step="3">⚡ Interactions</span><span data-step="4">🧾 Orders</span></div><div class="stream-join">←</div><div class="logic-core" data-step="5"><span>Recommendation</span><b>Logic</b></div><div class="stream-join">←</div><div class="results-stack"><span>🎧</span><span>⌨️</span><span>🖱️</span></div></div>
+        </div>
+      </section>
+
+      <section id="slide-14" class="slide theme-soft" data-slide-id="slide-14" data-title="بعد از خرید Ali، ویترین تغییر می‌کند" aria-labelledby="title-14">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Personalization</span><h2 id="title-14">بعد از خرید Ali، ویترین تغییر می‌کند</h2></header>
+          <div class="segmented-control"><button type="button" data-rail-mode="guest" class="is-selected">Guest</button><button type="button" data-rail-mode="ali">Ali after purchase</button></div>
+          <div id="personalRail" class="personal-rail"></div>
+          <p class="callout">یک فروشگاه؛ دو ترتیب و دو تجربه</p>
+        </div>
+      </section>
+
+      <section id="slide-15" class="slide theme-dark-ml" data-slide-id="slide-15" data-title="Content-Based: شبیه چیزهایی که دوست داشتی" aria-labelledby="title-15">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Content-Based</span><h2 id="title-15">شبیه چیزهایی که دوست داشتی</h2></header>
+          <div class="content-lab"><div class="source-product"><span>💻</span><b>Gaming Laptop</b><div id="tagSelector" class="tag-selector"><button type="button" class="is-selected" data-tag="gaming">gaming</button><button type="button" data-tag="nvidia">nvidia</button><button type="button" data-tag="performance">performance</button><button type="button" data-tag="wireless">wireless</button></div></div><div id="similarProducts" class="similar-products"></div></div>
+          <p class="callout">Match ویژگی‌ها، نه اسم محصول</p>
+        </div>
+      </section>
+
+      <section id="slide-16" class="slide theme-light" data-slide-id="slide-16" data-title="آدم‌های شبیه تو چه پسندیدند؟" aria-labelledby="title-16">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Collaborative Filtering</span><h2 id="title-16">آدم‌های شبیه تو چه پسندیدند؟</h2></header>
+          <div class="matrix-wrap" dir="ltr"><table class="behavior-matrix"><thead><tr><th></th><th>💻</th><th>🖱️</th><th>⌨️</th><th>🎧</th></tr></thead><tbody><tr class="ali-row"><th>Ali</th><td>●</td><td>●</td><td>●</td><td class="unknown">?</td></tr><tr class="sara-row"><th>Sara</th><td>●</td><td>●</td><td>●</td><td class="new-signal">●</td></tr><tr><th>Reza</th><td>○</td><td>●</td><td>○</td><td>○</td></tr></tbody></table><div class="matrix-result" data-step="2"><span>🎧</span><b>Sara liked Headset</b><strong>→ recommend to Ali</strong></div></div>
+          <div class="compact-only feedback-legend"><span>★ Rating = Explicit</span><span>Click / Purchase = Implicit</span></div>
+        </div>
+      </section>
+
+      <section id="slide-17" class="slide theme-soft" data-slide-id="slide-17" data-title="Rating گفته می‌شود؛ Click برداشت می‌شود" data-full-only aria-labelledby="title-17">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Feedback</span><h2 id="title-17">Rating گفته می‌شود؛ Click برداشت می‌شود</h2></header>
+          <div class="feedback-compare"><article class="panel"><h3>Explicit Feedback</h3><div class="stars">★★★★<span>★</span></div><p>کاربر مستقیم می‌گوید</p></article><article class="panel"><h3>Implicit Feedback</h3><div class="implicit-flow"><span>View</span><i>←</i><span>Click</span><i>←</i><span>Cart</span><i>←</i><span>Buy</span></div><p>سیستم از رفتار برداشت می‌کند</p></article></div>
+        </div>
+      </section>
+
+      <section id="slide-18" class="slide theme-dark-ml" data-slide-id="slide-18" data-title="Hybrid وقتی یک سیگنال کم است، مسیر دیگری پیدا می‌کند" aria-labelledby="title-18">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Hybrid + Cold Start</span><h2 id="title-18">وقتی یک سیگنال کم است، Hybrid مسیر دیگری پیدا می‌کند</h2></header>
+          <div class="scenario-tabs" role="group" aria-label="سناریوی Cold Start"><button type="button" data-scenario="new-user" class="is-selected">New User</button><button type="button" data-scenario="new-item">New Item</button><button type="button" data-scenario="returning">Returning User</button></div>
+          <div id="hybridStreams" class="hybrid-streams"><div data-signal="popularity"><span>Popularity</span><i></i><output></output></div><div data-signal="content"><span>Content</span><i></i><output></output></div><div data-signal="collaborative"><span>Collaborative</span><i></i><output></output></div><strong>Hybrid Score</strong></div>
+          <p class="muted-note on-dark">وزن‌ها مفهومی‌اند؛ هدف، دیدن راه جایگزین در Cold Start است.</p>
+        </div>
+      </section>
+
+      <section id="slide-19" class="slide theme-dark-cover" data-slide-id="slide-19" data-title="Recommendation در کجای Full Stack قرار می‌گیرد؟" aria-labelledby="title-19">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Full Stack Flow</span><h2 id="title-19">Recommendation در کجای Full Stack قرار می‌گیرد؟</h2></header>
+          <div class="architecture-flow" dir="ltr"><div class="arch-node" data-step="1">React<small>Product Page</small></div><i>→</i><div class="arch-node" data-step="2">API</div><i>→</i><div class="arch-node" data-step="3">Backend</div><i>→</i><div class="arch-node wide" data-step="4">Database +<small>Recommendation Logic</small></div></div>
+          <div class="response-flow" dir="ltr" data-step="5"><span>JSON Response</span><i>←</i><b>GET /api/recommendations/17</b></div>
+          <div class="compact-only api-pair" dir="ltr"><code>POST /api/events</code><code>GET /api/recommendations/:userId</code></div>
+        </div>
+      </section>
+
+      <section id="slide-20" class="slide theme-soft" data-slide-id="slide-20" data-title="دو API برای نسخهٔ اول کافی است" data-full-only aria-labelledby="title-20">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Minimum API</span><h2 id="title-20">دو API برای نسخهٔ اول کافی است</h2></header>
+          <div class="code-window" dir="ltr"><div><b>POST</b> /api/events</div><pre>{ "user_id": 17, "product_id": 101, "type": "purchase" }</pre><hr><div><b>GET</b> /api/recommendations/17</div><pre>[{ "product_id": 205, "score": 0.82 }]</pre></div>
+        </div>
+      </section>
+
+      <section id="slide-21" class="slide theme-light" data-slide-id="slide-21" data-title="اول Module؛ بعداً Service" aria-labelledby="title-21">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Architecture Evolution</span><h2 id="title-21">اول Module؛ بعداً Service</h2></header>
+          <div class="segmented-control"><button type="button" data-arch-mode="module" class="is-selected">Small Project</button><button type="button" data-arch-mode="service">Scale / Separate Team</button></div>
+          <div id="architectureToggle" class="architecture-toggle"></div>
+          <p class="giant-callout ink">Microservice نقطهٔ شروع نیست</p>
+        </div>
+      </section>
+
+      <section id="slide-22" class="slide theme-dark-cover" data-slide-id="slide-22" data-title="فروشگاه بزرگ اول کم می‌کند، بعد مرتب می‌کند" aria-labelledby="title-22">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Large Scale</span><h2 id="title-22">فروشگاه بزرگ اول کم می‌کند، بعد مرتب می‌کند</h2></header>
+          <div class="funnel-flow" dir="ltr"><div class="funnel-stage many" data-step="1"><strong>100K</strong><span>Products</span></div><i>→</i><div class="funnel-stage candidates" data-step="2"><strong>1K</strong><span>Candidates</span></div><i>→</i><div class="funnel-stage ranked" data-step="3"><strong>100</strong><span>Ranked</span></div><i>→</i><div class="funnel-stage final" data-step="4"><strong>10</strong><span>Final</span></div></div>
+          <div class="pipeline-labels"><span>Candidate Generation</span><span>Ranking</span><span>Business Rules</span><span>Re-ranking</span></div>
+        </div>
+      </section>
+
+      <section id="slide-23" class="slide theme-light" data-slide-id="slide-23" data-title="Business Rules حق وتو دارند" aria-labelledby="title-23">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Final Gate</span><h2 id="title-23">Business Rules حق وتو دارند</h2></header>
+          <div class="rule-gate"><div class="rank-card rejected"><b>#1 Mouse</b><span>ML 0.94</span><em>Out of Stock</em><strong>✕</strong></div><div class="rank-card accepted"><b>#2 Headset</b><span>ML 0.88</span><em>Available</em><strong>✓</strong></div><div class="rank-card boosted"><b>#3 Keyboard</b><span>ML 0.81</span><em>Campaign</em><strong>↑</strong></div></div>
+          <p class="callout">ML Score مهم است؛ اما آخرین تصمیم نیست</p>
+        </div>
+      </section>
+
+      <section id="slide-24" class="slide theme-soft" data-slide-id="slide-24" data-title="بخشی از جواب‌ها از قبل، بخشی همان لحظه آماده می‌شوند" data-full-only aria-labelledby="title-24">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Speed vs Freshness</span><h2 id="title-24">بخشی از جواب‌ها از قبل، بخشی همان لحظه آماده می‌شوند</h2></header>
+          <div class="compute-compare"><article class="panel"><span class="big-icon">▦</span><h3>Precomputed</h3><p>Popular · Similar Items</p><b>Ready Shelf</b></article><article class="panel realtime-card"><span class="big-icon">⚡</span><h3>Real-time</h3><p>Event → Update → Rank</p><button id="realtimeButton" type="button">Ali clicks Mouse</button></article></div>
+          <p id="realtimeNote" class="callout">سرعت و تازگی، یک Trade-off معماری هستند</p>
+        </div>
+      </section>
+
+      <section id="slide-25" class="slide theme-light" data-slide-id="slide-25" data-title="موفقیت فقط Precision نیست" aria-labelledby="title-25">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Evaluation</span><h2 id="title-25">موفقیت فقط Precision نیست</h2></header>
+          <div class="evaluation-bridge" dir="ltr"><div class="metric-bank"><h3>Offline</h3><span title="چند پیشنهاد واقعاً مرتبط بود؟">Precision@K</span><span title="چند مورد مرتبط را پیدا کردیم؟">Recall@K</span></div><div class="bridge"><i></i><b>A/B Test</b></div><div class="metric-bank business"><h3>Business</h3><span title="نرخ کلیک">CTR</span><span title="نرخ تبدیل">Conversion</span></div></div>
+          <p class="callout">مدل خوب باید در رفتار واقعی هم بهتر عمل کند</p>
+        </div>
+      </section>
+
+      <section id="slide-26" class="slide theme-soft" data-slide-id="slide-26" data-title="منطق را خودمان بسازیم یا از ابزار استفاده کنیم؟" data-full-only aria-labelledby="title-26">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Build or Adopt</span><h2 id="title-26">منطق را خودمان بسازیم یا از ابزار استفاده کنیم؟</h2></header>
+          <div class="fork-choice"><div class="need-core">TechStore Needs</div><article class="panel"><h3>Backend Logic</h3><p>کنترل بیشتر · شروع ساده</p></article><article class="panel"><h3>Ranking Service</h3><p>قابلیت آماده · Integration بیشتر</p></article></div>
+          <p class="muted-note">Data · Control · Time · Complexity — هیچ مسیر برندهٔ مطلق نیست.</p>
+        </div>
+      </section>
+
+      <!-- Historical reference: Microsoft Learn retirement/support, deployment overview, REST reference. See the Stage 8 Markdown source notes. -->
+      <section id="slide-27" class="slide theme-historical" data-slide-id="slide-27" data-title="Microsoft IR: معماری قابل مطالعه، نه انتخاب امروز" data-full-only aria-labelledby="title-27">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker danger">RETIRED — 31 MARCH 2026</span><h2 id="title-27">Microsoft IR: معماری قابل مطالعه، نه انتخاب امروز</h2></header>
+          <div class="historical-flow" dir="ltr"><span>Backend Data</span><i>→</i><span>Data Lake</span><i>→</i><span>Modeling</span><i>→</i><span>Serving</span><i>→</i><span>REST API</span></div>
+          <div class="method-chips muted"><span>Similar Items</span><span>Popular</span><span>Trending</span><span>FBT</span></div>
+          <p class="history-note">Historical reference — not a current choice<br><small>No direct equivalent replacement in Microsoft stack</small></p>
+        </div>
+      </section>
+
+      <!-- Practical reference: github.com/metarank/metarank and its API documentation. This is a deterministic local simulation. -->
+      <section id="slide-28" class="slide theme-dark-ml" data-slide-id="slide-28" data-title="Metarank: پل عملی به Ranking شخصی" aria-labelledby="title-28">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">OPEN SOURCE</span><h2 id="title-28">Metarank: پل عملی به Ranking شخصی</h2></header>
+          <div class="compact-only tool-context"><span>Build yourself when rules are enough</span><span>Microsoft IR: historical / retired</span></div>
+          <div class="metarank-demo" dir="ltr"><div class="meta-api"><code>/feedback</code><code>/rank/{model}</code><code>/recommend/{model}</code></div><div class="meta-action"><button id="metarankEvent" type="button">Ali clicked Gaming Mouse</button><span id="metarankLog">Waiting for local event…</span></div><div id="metarankProducts" class="meta-products"></div><button id="metarankRecommend" class="secondary-action" type="button">Recommend a new item</button></div>
+          <p class="muted-note on-dark">Trending · Similar Items · Re-ranking — دمو Local و Deterministic است.</p>
+        </div>
+      </section>
+
+      <section id="slide-29" class="slide theme-dark-cover" data-slide-id="slide-29" data-title="نردبان رشد: از Rule تا Re-ranking" aria-labelledby="title-29">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">Grow with the need</span><h2 id="title-29">نردبان رشد: از Rule تا Re-ranking</h2></header>
+          <div class="growth-ladder"><div data-step="1"><span>1</span><b>Popularity</b></div><div data-step="2"><span>2</span><b>Rules + FBT</b></div><div data-step="3"><span>3</span><b>Content + Collaborative</b></div><div data-step="4"><span>4</span><b>Hybrid</b></div><div data-step="5"><span>5</span><b>Candidate + Ranking + Re-ranking</b></div></div>
+          <p class="ladder-axis">داده و نیاز واقعی بیشتر می‌شود ← پیچیدگی هم متناسب رشد می‌کند</p>
+        </div>
+      </section>
+
+      <section id="slide-30" class="slide theme-dark-cover" data-slide-id="slide-30" data-title="پس چرا کنار لپ‌تاپ، موس دیدیم؟" aria-labelledby="title-30">
+        <div class="slide-inner">
+          <header class="slide-header"><span class="section-kicker">بازگشت به سؤال اول</span><h2 id="title-30">پس چرا کنار لپ‌تاپ، موس دیدیم؟</h2></header>
+          <div class="closing-composition"><div class="closing-main"><span>💻</span><b>Gaming Laptop</b></div><div class="closing-reasons"><div data-step="1"><span>🖱️</span><b>Gaming Mouse</b><em>Category + FBT</em></div><div data-step="2"><span>🎧</span><b>Headset</b><em>Ali's Behavior</em></div><div data-step="3"><span>⌨️</span><b>Keyboard</b><em>Ranking + Available</em></div></div></div>
+          <p class="final-message" data-step="4">بهترین سیستم، متناسب‌ترین سیستم است</p>
+          <span class="questions" data-step="5">Questions?</span>
+        </div>
+      </section>
+    </div>
+
+    <nav class="floating-navigation" aria-label="کنترل ارائه">
+      <button id="prevButton" type="button" aria-label="اسلاید قبلی">→</button>
+      <button id="modeButton" type="button" aria-label="تغییر حالت ارائه"><span id="modeLabel">Full</span></button>
+      <button id="fullscreenButton" type="button" aria-label="نمایش تمام‌صفحه">⛶</button>
+      <button id="nextButton" type="button" aria-label="اسلاید بعدی">←</button>
+    </nav>
+    <div id="slideCounter" class="slide-counter" aria-live="polite">01 / 30</div>
+
+    <aside id="slideMenu" class="slide-menu" aria-label="فهرست اسلایدها" aria-hidden="true">
+      <div class="menu-head"><div><span>Product Recommendation</span><b>فهرست اسلایدها</b></div><button id="menuClose" type="button" aria-label="بستن فهرست">×</button></div>
+      <div class="menu-mode-note"><span id="menuModeText">نسخه کامل · ۳۰ اسلاید</span><kbd>M</kbd></div>
+      <ol id="slideMenuList"></ol>
+    </aside>
+    <div id="menuBackdrop" class="menu-backdrop" hidden></div>
+    <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+  </main>
+
+  <script src="slides.js"></script>
+</body>
+</html>
